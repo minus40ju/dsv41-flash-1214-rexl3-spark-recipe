@@ -61,7 +61,7 @@ Key runtime flags enabled by `serve-dsv41-1214.sh`:
 - `REXL3_DSV41_FAST_MOE=1` — fast MoE dispatch
 - `REXL3_DSV41_SPEC_LEARN=1` and `--spec auto` — adaptive 3-layer NextN MTP lossless speculative decoding
 - `REXL3_DSV41_MOE_TOPP=1.0` — exact MoE routing (no quality truncation)
-- `--prefix-cache on` — accelerates repeated system + tool prompts for agent frameworks
+- `--prefix-cache on` + `REXL3_DSV41_PREFIX_SNAPSHOTS=4` — accelerates repeated system + tool prompts while capping host-RAM KV snapshots (default `32` can grow RSS by ~`3.7 GiB` under long multi-turn agent sessions)
 - `--no-vision --no-video` — keeps `0.9 GiB` extra unified memory free for 262K KV + headroom
 - `--allow-unvalidated-pack` — required because `1214`'s pack hash is newer than `v0.1.4`'s built-in allowlist (bind to `127.0.0.1` with an API key)
 
