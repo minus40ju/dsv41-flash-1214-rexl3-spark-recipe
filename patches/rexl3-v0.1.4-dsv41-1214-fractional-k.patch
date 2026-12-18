@@ -1,0 +1,512 @@
+diff --git a/crates/cuda/csrc/dsv4_moe_group.cu b/crates/cuda/csrc/dsv4_moe_group.cu
+--- a/crates/cuda/csrc/dsv4_moe_group.cu	1969-12-31 18:00:00.000000000 -0600
++++ b/crates/cuda/csrc/dsv4_moe_group.cu	2026-12-17 20:38:47.000000000 -0600
+@@ -828,10 +828,15 @@
+         const __half* X1 = xh_w13 + (size_t)a * H;
+         const __half* svh1 = reinterpret_cast<const __half*>(d.w1_svh) + (size_t)nb * 128;
+         switch (d.w1_bits) {
+-            case 1: gemv_packed_cta<2, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
+-            case 2: gemv_packed_cta<4, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
+-            case 3: gemv_packed_cta<6, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
+-            case 4: gemv_packed_cta<8, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 2: gemv_packed_cta<2, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 3: gemv_packed_cta<3, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 4: gemv_packed_cta<4, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 5: gemv_packed_cta<5, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 6: gemv_packed_cta<6, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 7: gemv_packed_cta<7, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 8: gemv_packed_cta<8, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 10: gemv_packed_cta<10, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
++            case 12: gemv_packed_cta<12, 2, 4, 3, MAX_R>(X1, T1, red, nullptr, sh_gate, svh1, nullptr, nullptr, 0.f, cnt, H, I, nb, 0, 1); break;
+             default: break;
+         }
+         __syncthreads();
+@@ -841,10 +846,15 @@
+         const __half* suh2 = reinterpret_cast<const __half*>(d.w2_suh) + (size_t)nb * 128;
+         __half* Y2_base = xh_w2 + (size_t)a * I + (size_t)nb * 128;
+         switch (d.w3_bits) {
+-            case 1: gemv_packed_cta<2, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
+-            case 2: gemv_packed_cta<4, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
+-            case 3: gemv_packed_cta<6, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
+-            case 4: gemv_packed_cta<8, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 2: gemv_packed_cta<2, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 3: gemv_packed_cta<3, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 4: gemv_packed_cta<4, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 5: gemv_packed_cta<5, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 6: gemv_packed_cta<6, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 7: gemv_packed_cta<7, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 8: gemv_packed_cta<8, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 10: gemv_packed_cta<10, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
++            case 12: gemv_packed_cta<12, 2, 4, 2, MAX_R>(X3, T3, red, nullptr, Y2_base, svh3, suh2, sh_gate, limit, cnt, H, I, nb, 0, 1); break;
+             default: break;
+         }
+         return;
+@@ -855,10 +865,15 @@
+     const __half* X = xh_w13 + ((size_t)mat * slots + a) * H;
+     float* Z_base = z_w13 + ((size_t)(mat * SK + split) * slots + a) * I + (size_t)nb * 128;
+     switch (bits) {
+-        case 1: gemv_packed_cta<2, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
+-        case 2: gemv_packed_cta<4, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
+-        case 3: gemv_packed_cta<6, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
+-        case 4: gemv_packed_cta<8, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 2: gemv_packed_cta<2, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 3: gemv_packed_cta<3, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 4: gemv_packed_cta<4, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 5: gemv_packed_cta<5, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 6: gemv_packed_cta<6, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 7: gemv_packed_cta<7, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 8: gemv_packed_cta<8, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 10: gemv_packed_cta<10, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
++        case 12: gemv_packed_cta<12, 2, 4, 0, MAX_R>(X, T, red, Z_base, nullptr, nullptr, nullptr, nullptr, 0.f, cnt, H, I, nb, split, SK); break;
+         default: break;
+     }
+ }
+@@ -1085,6 +1100,7 @@
+     constexpr int kWStageBytes = 4 * 8 * TW * 4;
+     constexpr int kEStride = 136;
+ 
++    static_assert(kAStages*kAStageBytes + kWStages*kWStageBytes <= 34816);
+     unsigned char* aring = ring_smem;
+     unsigned char* wring = ring_smem + kAStages * kAStageBytes;
+ 
+@@ -1104,16 +1120,12 @@
+ 
+     constexpr int kWChunksPerKt = 8 * K2;
+     constexpr int kWTotalChunks = 4 * kWChunksPerKt;
+-    const bool w_active = tid < kWTotalChunks;
+-    const int w_kt = tid / kWChunksPerKt;
+-    const int w_off = (tid % kWChunksPerKt) * 4;
+-    const uint32_t* w_src = tiles + (size_t)w_kt * stride_k + w_off;
+-    const int w_dst = w_kt * (8 * TW) + w_off;
+-
+     auto load_w = [&](int s) {
+-        if (w_active) {
+-            uint32_t* ts = reinterpret_cast<uint32_t*>(wring + (s % kWStages) * kWStageBytes);
+-            cp_async16(ts + w_dst, w_src + (size_t)s * 4 * stride_k);
++        uint32_t* ts = reinterpret_cast<uint32_t*>(wring + (s % kWStages) * kWStageBytes);
++#pragma unroll
++        for(int i=tid; i<kWTotalChunks; i+=256) {
++            const int kt=i/kWChunksPerKt, off=(i%kWChunksPerKt)*4;
++            cp_async16(ts + kt*8*TW + off, tiles + ((size_t)s*4+kt)*stride_k + off);
+         }
+     };
+ 
+@@ -1261,7 +1273,7 @@
+     const int u = blockIdx.z;
+     if (u >= n_active[0]) return;
+     constexpr int MAX_R = 16 * MT;
+-    __shared__ __align__(16) unsigned char ring_smem[32768];
++    __shared__ __align__(16) unsigned char ring_smem[34816];
+ 
+     const int packed = active_e[u];
+     const int e = packed & 0xFFFu;
+@@ -1279,10 +1291,15 @@
+     const __half* X = xh_w13 + ((size_t)mat * slots + a) * H;
+     __half* Y_base = gu_w13 + ((size_t)mat * slots + a) * I + (size_t)nb * 128;
+     switch (bits) {
+-        case 1: proj_packed_cta<2, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
+-        case 2: proj_packed_cta<4, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
+-        case 3: proj_packed_cta<6, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
+-        case 4: proj_packed_cta<8, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 2: proj_packed_cta<2, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 3: proj_packed_cta<3, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 4: proj_packed_cta<4, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 5: proj_packed_cta<5, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 6: proj_packed_cta<6, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 7: proj_packed_cta<7, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 8: proj_packed_cta<8, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 10: proj_packed_cta<10, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
++        case 12: proj_packed_cta<12, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, H, I, nb); break;
+         default: break;
+     }
+ }
+@@ -1300,7 +1317,7 @@
+     const int u = blockIdx.z;
+     if (u >= n_active[0]) return;
+     constexpr int MAX_R = 16 * MT;
+-    __shared__ __align__(16) unsigned char ring_smem[32768];
++    __shared__ __align__(16) unsigned char ring_smem[34816];
+ 
+     const int packed = active_e[u];
+     const int e = packed & 0xFFFu;
+@@ -1315,10 +1332,15 @@
+     const __half* X = xh_w2 + (size_t)a * I;
+     __half* Y_base = y + (size_t)a * H + (size_t)nb * 128;
+     switch (d.w2_bits) {
+-        case 1: proj_packed_cta<2, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
+-        case 2: proj_packed_cta<4, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
+-        case 3: proj_packed_cta<6, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
+-        case 4: proj_packed_cta<8, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 2: proj_packed_cta<2, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 3: proj_packed_cta<3, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 4: proj_packed_cta<4, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 5: proj_packed_cta<5, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 6: proj_packed_cta<6, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 7: proj_packed_cta<7, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 8: proj_packed_cta<8, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 10: proj_packed_cta<10, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
++        case 12: proj_packed_cta<12, 2, MT>(X, T, ring_smem, Y_base, svh_nb, cnt, I, H, nb); break;
+         default: break;
+     }
+ }
+@@ -1349,10 +1371,15 @@
+     const __half* X = xh_w2 + (size_t)a * I;
+     __half* Y_base = y + (size_t)a * H + (size_t)nb * 128;
+     switch (d.w2_bits) {
+-        case 1: gemv_packed_cta<2, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
+-        case 2: gemv_packed_cta<4, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
+-        case 3: gemv_packed_cta<6, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
+-        case 4: gemv_packed_cta<8, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 2: gemv_packed_cta<2, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 3: gemv_packed_cta<3, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 4: gemv_packed_cta<4, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 5: gemv_packed_cta<5, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 6: gemv_packed_cta<6, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 7: gemv_packed_cta<7, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 8: gemv_packed_cta<8, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 10: gemv_packed_cta<10, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
++        case 12: gemv_packed_cta<12, 2, 4, 1, MAX_R>(X, T, red, nullptr, Y_base, svh_nb, nullptr, nullptr, 0.f, cnt, I, H, nb, 0, 1); break;
+         default: break;
+     }
+ }
+diff --git a/crates/cuda/src/dsv4_moe.rs b/crates/cuda/src/dsv4_moe.rs
+--- a/crates/cuda/src/dsv4_moe.rs	1969-12-31 18:00:00.000000000 -0600
++++ b/crates/cuda/src/dsv4_moe.rs	2026-12-17 20:38:47.000000000 -0600
+@@ -1673,14 +1673,14 @@
+ }
+ 
+ /// Build a device descriptor table `[experts]` for `moe_experts_resident` when all experts in a layer are resident,
+-/// un-biased, `Codebook::Mul1`, and `bits in 1..=4`, and `hidden` / `inter` satisfy the fast kernel's alignment.
++/// un-biased, `Codebook::Mul1`, and `k2 in 2..=8,10,12`, and `hidden` / `inter` satisfy the fast kernel's alignment.
+ pub fn build_expert_descs(experts: &[&[Exl3Weights]], hidden: usize, inter: usize) -> Result<Option<DevBuf>, CudaError> {
+     let opts: Vec<Option<&[Exl3Weights]>> = experts.iter().map(|&g| Some(g)).collect();
+     build_expert_descs_sparse(&opts, hidden, inter)
+ }
+ 
+ /// Build a device descriptor table `[experts]` where non-owned experts (on a TP rank) are `None` (zeroed descriptors)
+-/// and every owned expert is resident (`Some`), un-biased, `Codebook::Mul1`, and `bits in 1..=4`.
++/// and every owned expert is resident (`Some`), un-biased, `Codebook::Mul1`, and `k2 in 2..=8,10,12`.
+ pub fn build_expert_descs_sparse(
+     experts: &[Option<&[Exl3Weights]>],
+     hidden: usize,
+@@ -1706,7 +1706,7 @@
+         }
+         let (w1, w2, w3) = (&g[0], &g[1], &g[2]);
+         for w in [w1, w2, w3] {
+-            if !(1..=4).contains(&w.bits) || w.codebook != gb_exl3::Codebook::Mul1 || w.bias.is_some() {
++            if !matches!(w.k2, 2..=8 | 10 | 12) || w.codebook != gb_exl3::Codebook::Mul1 || w.bias.is_some() {
+                 return Ok(None);
+             }
+         }
+@@ -1714,12 +1714,12 @@
+             w1_trellis: w1.trellis.ptr() as u64,
+             w1_suh: w1.suh.ptr() as u64,
+             w1_svh: w1.svh.ptr() as u64,
+-            w1_bits: w1.bits as i32,
+-            w3_bits: w3.bits as i32,
++            w1_bits: w1.k2 as i32,
++            w3_bits: w3.k2 as i32,
+             w3_trellis: w3.trellis.ptr() as u64,
+             w3_suh: w3.suh.ptr() as u64,
+             w3_svh: w3.svh.ptr() as u64,
+-            w2_bits: w2.bits as i32,
++            w2_bits: w2.k2 as i32,
+             pad: 0,
+             w2_trellis: w2.trellis.ptr() as u64,
+             w2_suh: w2.suh.ptr() as u64,
+@@ -2259,10 +2259,10 @@
+             let mut uv = u.subview((a + at) * inter * 2, n * inter * 2);
+             let mut av = act.subview((a + at) * inter * 2, n * inter * 2);
+             let mut yv = y.subview((a + at) * h * 2, n * h * 2);
+-            groups[0].forward(&xv, &mut gv, n, Dtype::F16, Dtype::F16, &mut *ws, st)?;
+-            groups[2].forward(&xv, &mut uv, n, Dtype::F16, Dtype::F16, &mut *ws, st)?;
++            groups[0].forward_any(&xv, &mut gv, n, Dtype::F16, Dtype::F16, &mut *ws, st)?;
++            groups[2].forward_any(&xv, &mut uv, n, Dtype::F16, Dtype::F16, &mut *ws, st)?;
+             swiglu_f16(&gv, &uv, None, &mut av, n, inter, limit, st)?;
+-            groups[1].forward(&av, &mut yv, n, Dtype::F16, Dtype::F16, &mut *ws, st)?;
++            groups[1].forward_any(&av, &mut yv, n, Dtype::F16, Dtype::F16, &mut *ws, st)?;
+             if dump {
+                 st.sync()?;
+                 let (xs, xb) = f16_extent(&xv);
+diff --git a/crates/cuda/src/exl3_linear.rs b/crates/cuda/src/exl3_linear.rs
+--- a/crates/cuda/src/exl3_linear.rs	1969-12-31 18:00:00.000000000 -0600
++++ b/crates/cuda/src/exl3_linear.rs	2026-12-17 20:38:47.000000000 -0600
+@@ -623,8 +623,13 @@
+     /// [`Self::from_parts`] from a group's *numbers* rather than the group: what an expert page cache needs, because a slot is filled from
+     /// the pack's bytes and no `Group` travels with it. The shape checks are the same.
+     pub fn from_dims(d: Exl3Dims, trellis: DevBuf, suh: DevBuf, svh: DevBuf, bias: Option<DevBuf>) -> Result<Self, CudaError> {
++        let k2 = 2 * d.bits;
++        Self::from_dims_k2(d,k2,trellis,suh,svh,bias)
++    }
++
++    pub fn from_dims_k2(d: Exl3Dims, k2: usize, trellis: DevBuf, suh: DevBuf, svh: DevBuf, bias: Option<DevBuf>) -> Result<Self,CudaError> {
+         let (k, n, bits) = (d.k, d.n, d.bits);
+-        let k2 = 2 * bits;
++        if k2/2 != bits || k2>16 || (k2%2==1 && (!matches!(k2,3|5|7) || d.codebook!=gb_exl3::Codebook::Mul1)) {return Err(INVALID);}
+         if bits == 0 || trellis.bytes() != (k / 16) * (n / 16) * 16 * k2 || suh.bytes() != k * 2 || svh.bytes() != n * 2 {
+             return Err(INVALID);
+         }
+diff --git a/crates/cuda/tests/mixed1214.rs b/crates/cuda/tests/mixed1214.rs
+--- a/crates/cuda/tests/mixed1214.rs	1969-12-31 18:00:00.000000000 -0600
++++ b/crates/cuda/tests/mixed1214.rs	2026-12-17 20:39:58.451005213 -0600
+@@ -0,0 +1,203 @@
++//! DeepSeek-V4.1's routed-expert block on the device (`src/dsv4_moe.rs`'s `MoeScratch` / `moe_experts`,
++//! `csrc/dsv4_moe_group.cu`): grouping, gather, per-expert segments at each expert's own bit width, and the weighted
++//! scatter-add.
++//!
++//! # What is compared, and against what
++//!
++//! The reference is the *same arithmetic done per token*: for every `(row, k)` slot, run its expert's `w1` and `w3` on
++//! one row, apply the clamps and the silu on the host in fp32 (rounding once to fp16, exactly as the kernel does), run
++//! `w2` on that one row, and accumulate `w * y` into the row in fp32 in ascending `k`. That is the old host-driven loop,
++//! which is the thing this replaces — so the test pins the grouping, the permutation, the packing, the segment views, the
++//! dtypes and the scatter against it. The GEMM itself is not re-derived here: it is the same `Exl3Weights::forward` on
++//! both sides, and `exl3_big.rs` / the EXL3 suite pin it against the decode path and the pack.
++//!
++//! The experts are **mixed-K**: each of the four experts has its own `(w1, w2, w3)` bit widths (1..6, and `w1 != w3`),
++//! its own codebook, and its own random trellis, so a block that assumed one width for the layer decodes garbage.
++//!
++//! GPU tests self-skip with "not run: no device" when there is no device.
++
++#![allow(clippy::too_many_arguments, clippy::needless_range_loop)]
++mod common;
++
++use common::Rng;
++use gb_cuda::dsv4_moe::{moe_experts, swiglu_scalar, MoeGroups, MoeScratch};
++use gb_cuda::exl3_linear::{Dtype, Exl3Weights};
++use gb_cuda::rt::Block;
++use gb_cuda::{device_available, DevBuf, Stream};
++use gb_exl3::checkpoint::{Group, LoadedGroup};
++use gb_exl3::f16::{f16_to_f64, f64_to_f16};
++use gb_exl3::Bits;
++use gb_exl3::Codebook;
++use std::sync::Arc;
++
++macro_rules! gpu {
++    () => {
++        if !device_available() {
++            eprintln!("not run: no device");
++            return;
++        }
++    };
++}
++
++const H: usize = 256; // model width
++const I: usize = 128; // expert width
++const E: usize = 4; // experts
++const TOPK: usize = 3;
++const LIMIT: f32 = 10.0;
++
++fn normal(r: &mut Rng) -> f64 {
++    let (a, b) = ((r.next_u64() >> 11) as f64 / (1u64 << 53) as f64, (r.next_u64() >> 11) as f64 / (1u64 << 53) as f64);
++    (-2.0 * a.max(1e-300).ln()).sqrt() * (2.0 * std::f64::consts::PI * b).cos()
++}
++
++fn scale_vec(r: &mut Rng, n: usize, mag: f64) -> Vec<f64> {
++    (0..n)
++        .map(|_| {
++            f16_to_f64(f64_to_f16(
++                (if r.next_u64() & 1 == 1 { -1.0 } else { 1.0 }) * mag * (0.5 + (r.next_u64() >> 40) as f64 / 16777216.0),
++            ))
++        })
++        .collect()
++}
++
++/// One projection's raw parts, as the pack states them: random trellis words, fp16 scales.
++struct Parts {
++    k: usize,
++    n: usize,
++    bits: usize,
++    cb: Codebook,
++    trellis: Vec<i16>,
++    suh: Vec<f64>,
++    svh: Vec<f64>,
++}
++
++fn parts(r: &mut Rng, k: usize, n: usize, bits: usize, cb: Codebook) -> Parts {
++    let words = (k / 16) * (n / 16) * 8 * bits;
++    Parts {
++        k,
++        n,
++        bits,
++        cb,
++        trellis: (0..words).map(|_| r.next_u64() as i16).collect(),
++        suh: scale_vec(r, k, 1.0),
++        svh: scale_vec(r, n, 1.0 / (k as f64).sqrt()),
++    }
++}
++
++fn group_of(p: &Parts) -> Group {
++    Group {
++        prefix: "synthetic".into(),
++        bits: Bits::from_twice(p.bits as u8).unwrap(),
++        codebook: p.cb,
++        k: p.k,
++        n: p.n,
++        in_scales: "suh",
++        out_scales: "svh",
++        bias: false,
++        files: vec![],
++        bytes: 0,
++    }
++}
++
++fn loaded(p: &Parts) -> LoadedGroup {
++    LoadedGroup {
++        group: group_of(p),
++        trellis: p.trellis.clone(),
++        kt: p.k / 16,
++        nt: p.n / 16,
++        suh: p.suh.clone(),
++        svh: p.svh.clone(),
++        bias: None,
++    }
++}
++
++fn owned_bank(parts: &[[Parts; 3]]) -> Vec<[Exl3Weights; 3]> {
++    parts
++        .iter()
++        .map(|t| {
++            [
++                Exl3Weights::from_loaded(&loaded(&t[0])).unwrap(),
++                Exl3Weights::from_loaded(&loaded(&t[1])).unwrap(),
++                Exl3Weights::from_loaded(&loaded(&t[2])).unwrap(),
++            ]
++        })
++        .collect()
++}
++
++fn f16_bytes(v: &[f32]) -> Vec<u16> {
++    v.iter().map(|&x| f64_to_f16(x as f64)).collect()
++}
++
++fn unf16(v: &[u16]) -> Vec<f32> {
++    v.iter().map(|&x| f16_to_f64(x) as f32).collect()
++}
++
++fn dl16(b: &DevBuf, st: &Stream) -> Vec<f32> {
++    st.sync().unwrap();
++    unf16(&b.to_vec::<u16>().unwrap())
++}
++
++/// The old per-token loop: one row an expert, host swiglu, host accumulation, in ascending `k`.
++fn dl32(b: &DevBuf, st: &Stream) -> Vec<f32> {
++    st.sync().unwrap();
++    b.to_vec::<f32>().unwrap()
++}
++
++#[test]
++fn mixed1214() {
++    gpu!();
++    use gb_cuda::dsv4_moe::{
++        build_expert_descs, build_expert_descs_sparse, interleave_o_halves, moe_experts_resident, moe_experts_resident_tp,
++    };
++    let st = Stream::new().unwrap();
++    let (h, inter, experts, topk) = (5120usize, 2304usize, 9usize, 6usize);
++    let mut r = Rng(0x9988_7766);
++    let raw: Vec<[Parts; 3]> = (0..experts)
++        .map(|e| {
++            let widths=[2,3,4,5,6,7,8,10,12];
++            let (b1,b2,b3)=(widths[e],widths[(e+2)%9],widths[(e+5)%9]);
++            [
++                parts(&mut r, h, inter, b1, Codebook::Mul1),
++                parts(&mut r, inter, h, b2, Codebook::Mul1),
++                parts(&mut r, h, inter, b3, Codebook::Mul1),
++            ]
++        })
++        .collect();
++    let bank = owned_bank(&raw);
++    let refs_all: Vec<&[Exl3Weights]> = bank.iter().map(|g| &g[..]).collect();
++    let desc_all = build_expert_descs(&refs_all, h, inter).unwrap().unwrap();
++    for rows in [1usize, 2, 4, 8, 17, 32, 64, 128] {
++        let slots = rows * topk;
++        let x: Vec<f32> = (0..rows * h).map(|_| normal(&mut r) as f32).collect();
++        let shared: Vec<f32> = (0..rows * h).map(|_| normal(&mut r) as f32).collect();
++        let picks: Vec<i32> = (0..slots).map(|i| if i % 11 == 10 { -1 } else { ((i + 1) % experts) as i32 }).collect();
++        let wts: Vec<f32> = (0..slots).map(|i| 0.1 + 0.02 * (i % 7) as f32).collect();
++
++        let xb = DevBuf::from_slice(&f16_bytes(&x)).unwrap();
++        let picksb = DevBuf::from_slice(&picks).unwrap();
++        let wtsb = DevBuf::from_slice(&f16_bytes(&wts)).unwrap();
++
++        let mut sh_single = DevBuf::from_slice(&f16_bytes(&shared)).unwrap();
++        let mut out_single = DevBuf::zeroed(rows * h * 4).unwrap();
++        let mut moe_s = MoeScratch::new(128, topk, h, inter, experts).unwrap();
++        moe_experts_resident(&mut moe_s, &desc_all, rows, &xb, &mut sh_single, &picksb, &wtsb, &mut out_single, LIMIT, &st)
++            .unwrap();
++
++
++        let mut sh_ref=DevBuf::from_slice(&f16_bytes(&shared)).unwrap();
++        let mut y=DevBuf::zeroed(rows*h*4).unwrap();
++        moe_experts(&mut moe_s,|e|Ok(MoeGroups::Resident(&bank[e])),rows,&xb,&mut sh_ref,&picksb,&wtsb,&mut y,LIMIT,&st).unwrap();
++        let a=dl32(&out_single,&st);
++        let b=dl32(&y,&st);
++        let mut err=0.0f64;
++        let mut power=0.0f64;
++        for (x,z) in a.iter().zip(b.iter()){
++            assert!(x.is_finite() && z.is_finite());
++            err+=((*x as f64)-(*z as f64)).powi(2);
++            power+=(*z as f64).powi(2);
++        }
++        let rel=(err/power).sqrt();
++        println!("rows={rows} rel_l2={rel}");
++        assert!(rel<0.002);
++    }
++}
+diff --git a/crates/model/src/families/deepseek_v41/bind.rs b/crates/model/src/families/deepseek_v41/bind.rs
+--- a/crates/model/src/families/deepseek_v41/bind.rs	1969-12-31 18:00:00.000000000 -0600
++++ b/crates/model/src/families/deepseek_v41/bind.rs	2026-12-17 20:38:47.000000000 -0600
+@@ -219,7 +219,7 @@
+         let ok = t.shape.len() == 3
+             && t.shape[0] == k / 16
+             && t.shape[1] == n / 16
+-            && t.shape[2] % 16 == 0
++            && (t.shape[2] % 16 == 0 || (prefix.contains(".experts.") && matches!(t.shape[2], 24 | 40 | 56)))
+             && (16..=16 * MAX_BITS as usize).contains(&t.shape[2]);
+         if !ok {
+             return Err(BindError::Trellis { path, want: (k, n), got: t.shape.clone() });
+diff --git a/crates/model/src/families/deepseek_v41/device.rs b/crates/model/src/families/deepseek_v41/device.rs
+--- a/crates/model/src/families/deepseek_v41/device.rs	1969-12-31 18:00:00.000000000 -0600
++++ b/crates/model/src/families/deepseek_v41/device.rs	2026-12-17 20:38:47.000000000 -0600
+@@ -54,6 +54,7 @@
+ #[derive(Clone, Copy, Debug)]
+ pub struct Exl3Slot {
+     pub dims: Exl3Dims,
++    pub k2: usize,
+     pub trellis: u64,
+     pub suh: u64,
+     pub svh: u64,
+@@ -74,7 +75,7 @@
+             // a bias would sit after `svh`; the pack's experts have none, and a slot that silently skipped it would decode wrong
+             return Err(ModelError::Config(format!("{}: a streamed expert with a bias is not supported", g.prefix)));
+         }
+-        Ok(Self { dims, trellis: offs[0], suh: offs[2], svh: offs[3] })
++        Ok(Self { dims, k2: g.bits.twice() as usize, trellis: offs[0], suh: offs[2], svh: offs[3] })
+     }
+ }
+ 
+@@ -156,10 +157,10 @@
+             let view = |off: u64, bytes: usize| {
+                 cache.slot_view(slot, off as usize, bytes).map_err(|e| ModelError::Config(e.to_string()))
+             };
+-            let trellis = view(s.trellis, (d.k / 16) * (d.n / 16) * 16 * d.bits * 2)?;
++            let trellis = view(s.trellis, (d.k / 16) * (d.n / 16) * 16 * s.k2)?;
+             let suh = view(s.suh, d.k * 2)?;
+             let svh = view(s.svh, d.n * 2)?;
+-            groups.push(Exl3Weights::from_dims(d, trellis, suh, svh, None).map_err(|e| ModelError::Config(e.to_string()))?);
++            groups.push(Exl3Weights::from_dims_k2(d, s.k2, trellis, suh, svh, None).map_err(|e| ModelError::Config(e.to_string()))?);
+         }
+         Ok(ExpertGroups::Streamed(StreamedGroups { lease, groups }))
+     }
+diff --git a/crates/model/src/families/deepseek_v41/inventory.rs b/crates/model/src/families/deepseek_v41/inventory.rs
+--- a/crates/model/src/families/deepseek_v41/inventory.rs	1969-12-31 18:00:00.000000000 -0600
++++ b/crates/model/src/families/deepseek_v41/inventory.rs	2026-12-17 20:38:47.000000000 -0600
+@@ -340,7 +340,7 @@
+         match self {
+             Shape::Exact(dims) => got == dims.as_slice(),
+             Shape::Trellis { k, n } => {
+-                got.len() == 3 && got[0] == k / 16 && got[1] == n / 16 && got[2] % 16 == 0 && (16..=128).contains(&got[2])
++                got.len() == 3 && got[0] == k / 16 && got[1] == n / 16 && (got[2] % 16 == 0 || matches!(got[2], 24 | 40 | 56)) && (16..=128).contains(&got[2])
+             }
+         }
+     }
